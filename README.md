@@ -1,87 +1,93 @@
-insert into coss_dm.dm_cus_sz_water_cut_off_notice_mini (
-    recid,
-    title,
-    notice_time,
-    state,
-    action_region,
-    action_group,
-    sub_action_region,
-    district,
-    sub_district,
-    water_type_code,
-    outage_time,
-    pre_recovery_time,
-    actual_recovery_time,
-    cut_off_level_code,
-    housing_estate,
-    link_person1_en,
-    link_phone1,
-    link_person2_en,
-    link_phone2,
-    location_coord,
-    build_location,
-    relate_order,
-    cutoff_case_en,
-    affected_address_en,
-    notice_content_en,
-    remark_for_inside,
-    remark_for_outside_en,
-    supply_id,
-    supply_code,
-    location_x,
-    location_y,
-    created_at,
-    lastupdate_at,
-    dm_update_time,
-    dm_load_time
-)
-values (
-    2026021000006,
-    'Planned Water Suspension Notices',
-    '2026-11-30 14:00:00.000',
-    'Completed',
-    'HK(ZHT)',
-    'Customer Service',
-    'HK',
-    '中西區-(A)',
-    '中環-(A01)',
-    'WT_FC_000005',
-    '2026-11-30 10:00:00.000',
-    '2026-11-30 18:00:00.000',
-    '2026-11-29 17:00:00.000',
-    'SP_LE_000001',
-    'A01(A1)-Hollywood',
-    'Harry1',
-    '24813657',
-    'Canny',
-    '24813658',
-    null,
-    '香港油尖旺區太子道西144',
-    'A3131435',
-    null,
-    null,
-    'Buildings along 180–210 Queen’s Road East, 150–172 Wan Chai Road, Tai Yuen Street, Cross Street, Wan Chai (including Tung Fong Building, Wah King Building, Kam Tak Building, Wing Fung Building and nearby Tong Lau)',
-    null,
-    null,
-    '94',
-    '1.25 & 1.27',
-    836466,
-    815453,
-    null,
-    null,
-    '2026-11-30 10:08:06.893',
-    '2026-11-30 10:08:06.893'
-);
+现在要抽取管网设备的监测历史数据，数据量比较大，需要分批抽取数据，每次抽取数据量在2000左右，设备的监测数据的基本信息如下所示：
+1.每个设备（device）有4个传感器（sensor），即每个设备每次会有4条数据
+2.设备数据采集频率为15分钟一次，每天就要采集96次，每天产生的数据量为480条
+3.接口每次获取的数据量在2000条左右，所以一次调用4个设备（设备一条的监测历史数据）获取1920条数据。
+
+接口内容：
+
+### 获取历史数据·多设备
+
+`POST` `/api/open/share/sensor/history/multi-device`
+
+时间范围内的明细数据，按 deviceId 分组，游标翻页。
+
+**请求头**
+
+| 参数名 | 类型   | 必填 | 说明                          |
+| ------ | ------ | ---- | ----------------------------- |
+| AppKey | string | 是   | AppKey 公开标识（唯一鉴权头） |
+
+**请求体字段**
+
+| 参数名    | 类型          | 必填 | 说明                                                 |
+| --------- | ------------- | ---- | ---------------------------------------------------- |
+| deviceIds | array[string] | 是   | 设备 ID 集合，至少一个                               |
+| sensorId  | string        | 是   | 传感器标识（= DECODE sensor_id）                     |
+| startTime | string        | 是   | 起始时间 yyyy-MM-dd HH:mm:ss（含）                   |
+| endTime   | string        | 是   | 结束时间 yyyy-MM-dd HH:mm:ss（含）                   |
+| cursor    | string        | 否   | 游标：上一页返回的 nextCursor；空=取首页（最新一批） |
+| pageSize  | int32         | 否   | 每页条数（按扁平行计，非分组数）；空=默认 500        |
+
+**请求示例**
+
+```json
+{
+  "deviceIds": [
+    "string"
+  ],
+  "sensorId": "string",
+  "startTime": "string",
+  "endTime": "string",
+  "cursor": "string",
+  "pageSize": 0
+}
+```
+
+**响应参数**
+
+| 参数名  |            | 类型            | 说明                                                  |
+| ------- | ---------- | --------------- | ----------------------------------------------------- |
+| code    |            | int32           | 业务码，0=成功；非 0 见错误码表                       |
+| message |            | string          | 提示信息（随请求语言本地化）                          |
+| data    |            | OpenHistoryPage |                                                       |
+|         | groups     | object          | 数据点分组（组内按时间倒序）                          |
+|         | nextCursor | string          | 下一页游标（不透明串，原样回传）；无更多数据时为 null |
+|         | hasMore    | boolean         | 是否可能还有下一页（本页取满 pageSize 即为 true）     |
+
+**响应示例**
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "data": {
+    "groups": {},
+    "nextCursor": "string",
+    "hasMore": true
+  }
+}
+```
+参考代码：
 
 
 
-insert into coss_dim.dim_tmu_dict_info (code, origin_code, type, name_cn, name_tc, name_en, dim_load_time, dim_update_time)
-values
-('WC_SI_000001', '641100,641200,641300,641998', 'WATER_CUTOFF_SIC', '餐馆业', '餐館業', 'RESTAURANTS', '2026-11-23 15:27:24.334', '2026-11-23 15:27:24.334'),
-('WC_SI_000002', '939998', 'WATER_CUTOFF_SIC', '医院和诊所业', '醫院和診所業', 'HOSPITALS & CLINICS', '2026-11-23 15:27:24.334', '2026-11-23 15:27:24.334'),
-('WC_SI_000003', '010010,010020,010030,010040,010050,010060,010070,010080,010090', 'WATER_CUTOFF_SIC', '住宅供水', '住宅供水', 'DOMESTIC SUPPLY', '2026-11-23 15:27:24.334', '2026-11-23 15:27:24.334'),
-('WC_SI_000004', '651100', 'WATER_CUTOFF_SIC', '旅馆', '旅館', 'HOTELS', '2026-11-23 15:27:24.334', '2026-11-23 15:27:24.334'),
-('WC_SI_000005', '651200', 'WATER_CUTOFF_SIC', '宿舍业', '宿舍業', 'BOARDING HOUSES', '2026-11-23 15:27:24.334', '2026-11-23 15:27:24.334');
+输出内容要求：
+1.输出ods建表语句表名称为：coss_ods.ods_cmsdms_pnw_sensor_data_hst_di
+2.字段信息参考接口的返回结果
+数据抽取代码：
+1.代码文件名称为：ods_cmsdms_pnw_sensor_data_hst_di.py
+2.代码的格式请参考《参考代码》内容，需要支持样例代码的特性
+3.尽量少改动《参考代码内容》
+4.代码入参情况，在默认不输入参数的情况下，默认的时间参数是前一天，如果输入时间参数的话需要按照时间参数来定 第一个参数为startTime 第二个参数为endTime
+5.输出的代码需要可以 直接运行
+6.生成的接口不能太危险，影响到接口服务器项目，生成完成接口后需要重新验证接口代码的合理性，并给出相关的优化建议
+
+
+
+
+
+
+
 
 
 
