@@ -1,3 +1,7 @@
+update coss_dm.dm_pnw_pump_station_tag_monitored_day_mini
+set time = time + interval '12 day';
+
+
 
 drop table if exists coss_dm.dm_cus_sz_water_cut_off_affected_consumer_di;
 create table if not exists coss_dm.dm_cus_sz_water_cut_off_affected_consumer_di (
