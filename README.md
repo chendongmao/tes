@@ -1,8 +1,13 @@
-https://portal.csdi.gov.hk/geoportal/?datasetId=swd_rcd_1639735167991_39689
+select * from coss_dm.dm_wtw_water_quality_verification_item_di
+where 
+sample_date > '2025-12-31 23:59:59.000' 
+order by 
+sample_date 
 
 
 
-http://10.66.109.81:8080/webroot/decision/login
+
+
 
 
 现在要抽取管网设备的监测历史数据，数据量比较大，需要分批抽取数据，每次抽取数据量在2000左右，设备的监测数据的基本信息如下所示：
@@ -100,20 +105,11 @@ http://10.66.109.81:8080/webroot/decision/login
 
 
 
-水質參數的平均值乃根據相關地區及／或小規劃統計區的可用數據計算，因此未必能反映整個地區或小規劃統計區的整體情況。
-
-水质参数的平均值乃根据相关地区及／或小规划统计区的可用数据计算，因此未必能反映整个地区或小规划统计区的整体情况。
 
 
 
 
-
-
-
-
-
-
-
+# 户表地图服务建表
 where ods_update_time >= '2026-11-24 15:57:40.869'
 -- 水表信息
 drop table if exists coss_dm.dm_ass_user_meter_di;
@@ -238,37 +234,6 @@ update
 
 
 
-
-
-
-
-
-代码修改背景：
-水厂数据DCS的代码需要优化，避免数仓同层读取数据，需要对数仓的数据清洗脚本进行修改，但是清洗逻辑是严格不变
-只是添加时间查询条件和数据质量的过滤条件，tuenmun水厂是已经修改好了代码，需要你按照下列要求对其他15个水厂进行优化，按照原来的文件格式输出内容
-注意！！代码的具体逻辑内容不能改变
-ods层修改内容
-1.删除select sql 中的 -- create         by: dongmaochen
-2.ods_dcs_wtw_opc_data_full_tuenmun_mini_month 表的select 改为 datax +中间表的形式集成数据
-
-
-dwd 修改内容
-1.删除select sql 中的 -- create         by: dongmaochen
-2.添加 数据过滤条件where quality = 0 and ods_update_time >= '${dwd_update_time}'
-3.修改历史表的select sql语句:dwd_wtw_opc_data_mini_month
-
-dm Layer
-1.dm_wtw_opc_data_latest_minf 表改为：coss_dm.dm_wtw_opc_data_rt_mini， 修改 select sql
-2.dm_wtw_opc_data_mini_month 表改为：coss_dm.dm_wtw_opc_data_hst_mini_month， 修改 select sql
-
-
-
-
-
-
-
-
-
 水质事故专题
 原水监测+地图
 原水监测+地图
@@ -300,29 +265,8 @@ jdbc:postgresql://192.168.130.137:8000,192.168.130.11:8000,192.168.130.213:8000,
 抽水站监测，要展示抽水站的压力，流量，运行状态
 找holmes 讨论CMSDMS 接口对接数据问题
 	
-	
-	
-	
-	(t1.asset_name like '%PS%' or t1.asset_name like '%PH%')
-    and lower(t1.asset_name) not like '%ceased%'
-    and lower(t1.asset_name) not like '%decommissi%'
-    and t1.asset_name not like '%WTW%'
 
---  在预生产导入数据到IUAT 新的监测数据表
-insert into coss_dm.dm_wtw_opc_data_hst_mini_month
-select 
-i_code installation_id,
-tag_name,
-tag_value,
-tag_value_avg,
-tag_value_min,
-tag_value_max,
-quality,
-tag_time,
-current_timestamp dm_update_time,
-current_timestamp dm_load_time
-from coss_dm.dm_wtw_opc_data_mini_month
-
+# LAB CONNECT指标数据模拟
 
 -- 删除2026年的数据
 delete  from coss_dm.dm_wtw_water_quality_verification_item_di
