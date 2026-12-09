@@ -1,13 +1,3 @@
-select * from coss_dm.dm_wtw_water_quality_verification_item_di
-where 
-sample_date > '2025-12-31 23:59:59.000' 
-order by 
-sample_date 
-
-
-
-
-
 
 
 现在要抽取管网设备的监测历史数据，数据量比较大，需要分批抽取数据，每次抽取数据量在2000左右，设备的监测数据的基本信息如下所示：
