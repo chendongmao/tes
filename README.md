@@ -1,13 +1,21 @@
-coss_dim.dim_sz_device_info 优化内容：
-1. device_code 改device_id
-2. sensor_code 改sensor_id
-数据表调整：
-1. coss_dm.dm_tmu_sensor_data_minf 改 coss_dm.dm_tmu_sensor_data_rt_minf
-2. coss_dm.dm_tmu_sensor_data_mini_month 改 dm_tmu_sensor_data_hst_mini_month
-
-改完需要核对项：
-核对device 坐标点
-核对device sensor数和相关的监测值
+insert into coss_dm.dm_tmu_sensor_data_mini_month
+select
+    id,
+    t.sensor_code,
+    t.sensor_value,
+    (date_trunc('day', g.dt) + (t.sensor_time - date_trunc('day', t.sensor_time))) as sensor_time,
+    t.dm_update_time,
+    t.dm_load_time
+from (
+    select *
+    from coss_dm.dm_tmu_sensor_data_mini_month
+    where to_char(sensor_time, 'yyyy-mm-dd') = '2026-11-03'
+) t
+cross join (
+    select dt::timestamp
+    from generate_series('2026-12-10'::date, '2026-12-10'::date, '1 day'::interval) dt
+) g
+on duplicate key update nothing 
 
 
 
