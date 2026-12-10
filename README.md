@@ -1,3 +1,17 @@
+coss_dim.dim_sz_device_info 优化内容：
+1. device_code 改device_id
+2. sensor_code 改sensor_id
+数据表调整：
+1. coss_dm.dm_tmu_sensor_data_minf 改 coss_dm.dm_tmu_sensor_data_rt_minf
+2. coss_dm.dm_tmu_sensor_data_mini_month 改 dm_tmu_sensor_data_hst_mini_month
+
+改完需要核对项：
+核对device 坐标点
+核对device sensor数和相关的监测值
+
+
+
+
 
 
 现在要抽取管网设备的监测历史数据，数据量比较大，需要分批抽取数据，每次抽取数据量在2000左右，设备的监测数据的基本信息如下所示：
