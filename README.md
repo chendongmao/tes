@@ -1,3 +1,11 @@
+t_eplatform_incident
+t_eplatform_estate
+t_eplatform_building
+t_eplatform_customer
+t_eplatform_case
+t_eplatform_deleted
+
+
 Dear 黄经理，
     PEMS已完成接收e-platform (UAT环境)的数据。
     可使用e-platform团队提供的登录账户和密码，在e-platform系统创建事件、屋苑、楼栋、客户、个案、删除记录数据，之后可在PEMS ISIT数据库查看接收下来的数据。
