@@ -1,109 +1,34 @@
-insert into coss_dm.dm_tmu_sensor_data_mini_month
-select
-    id,
-    t.sensor_code,
-    t.sensor_value,
-    (date_trunc('day', g.dt) + (t.sensor_time - date_trunc('day', t.sensor_time))) as sensor_time,
-    t.dm_update_time,
-    t.dm_load_time
-from (
-    select *
-    from coss_dm.dm_tmu_sensor_data_mini_month
-    where to_char(sensor_time, 'yyyy-mm-dd') = '2026-11-03'
-) t
-cross join (
-    select dt::timestamp
-    from generate_series('2026-12-10'::date, '2026-12-10'::date, '1 day'::interval) dt
-) g
-on duplicate key update nothing 
+Dear 黄经理，
+    PEMS已完成接收e-platform (UAT环境)的数据。
+    可使用e-platform团队提供的登录账户和密码，在e-platform系统创建事件、屋苑、楼栋、客户、个案、删除记录数据，之后可在PEMS ISIT数据库查看接收下来的数据。
+
+    PEMS存储数据表名如下：
+t_eplatform_incident
+t_eplatform_estate
+t_eplatform_building
+t_eplatform_customer
+t_eplatform_case
+t_eplatform_deleted
+    各表以“data_source”字段区分四分区，数据项按e-platform接口文档的数据结构存储，请查看和进行后续抽取事宜
 
 
+http://10.66.92.209/WsdIncident/dashboard
 
+Account for PEMS
 
-drop table if exists coss_dm.dm_tmu_sensor_data_hst_mini_month;
-create table if not exists coss_dm.dm_tmu_sensor_data_hst_mini_month (
-    device_id     varchar(100),
-    sensor_id     varchar(100),
-    sensor_value    float8,
-    sensor_time     timestamp(6),
-    dm_update_time  timestamp(6) default current_timestamp,
-    dm_load_time    timestamp(6) default current_timestamp,
-    primary key (device_id, sensor_id, sensor_time)
-)
-partition by range (sensor_time) (
-    -- 2025 monthly partitions
-    partition mh_202501 values less than ('2025-02-01 00:00:00'),
-    partition mh_202503 values less than ('2025-04-01 00:00:00'),
-    partition mh_202505 values less than ('2025-06-01 00:00:00'),
-    partition mh_202507 values less than ('2025-08-01 00:00:00'),
-    partition mh_202509 values less than ('2025-10-01 00:00:00'),
-    partition mh_202511 values less than ('2025-12-01 00:00:00'),
+Username: pemsuat
 
-    -- 2026 monthly partitions
-    partition mh_202601 values less than ('2026-02-01 00:00:00'),
-    partition mh_202603 values less than ('2026-04-01 00:00:00'),
-    partition mh_202605 values less than ('2026-06-01 00:00:00'),
-    partition mh_202607 values less than ('2026-08-01 00:00:00'),
-    partition mh_202609 values less than ('2026-10-01 00:00:00'),
-    partition mh_202611 values less than ('2026-12-01 00:00:00'),
+Password: pems@4321
 
-    -- 2027 monthly partitions
-    partition mh_202701 values less than ('2027-02-01 00:00:00'),
-    partition mh_202703 values less than ('2027-04-01 00:00:00'),
-    partition mh_202705 values less than ('2027-06-01 00:00:00'),
-    partition mh_202707 values less than ('2027-08-01 00:00:00'),
-    partition mh_202709 values less than ('2027-10-01 00:00:00'),
-    partition mh_202711 values less than ('2027-12-01 00:00:00'),
+ 
 
-    -- 2028 monthly partitions
-    partition mh_202801 values less than ('2028-02-01 00:00:00'),
-    partition mh_202803 values less than ('2028-04-01 00:00:00'),
-    partition mh_202805 values less than ('2028-06-01 00:00:00'),
-    partition mh_202807 values less than ('2028-08-01 00:00:00'),
-    partition mh_202809 values less than ('2028-10-01 00:00:00'),
+Account for COSS.
 
-    -- Future partition, avoid insertion failure for unexpected time data
-    partition mh_future values less than ('9999-01-01 00:00:00')
-);
+Username: cossuat
 
--- Add table comment
-comment on table coss_dm.dm_tmu_sensor_data_hst_mini_month is 'Water Quality Monitoring History Data';
--- Add column comments
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.device_id is 'Device ID';
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.sensor_id is 'Sensor Code';
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.sensor_value is 'Sensor Value';
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.sensor_time is 'Sensor Time';
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.dm_update_time is 'Data Update Time';
-comment on column coss_dm.dm_tmu_sensor_data_hst_mini_month.dm_load_time is 'Data Loading Time';
+Password: coss@4321
 
-
-
-
-
-drop table if exists coss_dm.dm_tmu_sensor_data_rt_minf;
-create table if not exists coss_dm.dm_tmu_sensor_data_rt_minf (
-    device_id     varchar(100),
-    sensor_id     varchar(100),
-    sensor_value    float8,
-    sensor_time     timestamp(6),
-    dm_update_time  timestamp(6) default current_timestamp,
-    dm_load_time    timestamp(6) default current_timestamp,
-    primary key (device_id, sensor_id)
-);
-
--- Add table comment
-comment on table coss_dm.dm_tmu_sensor_data_rt_minf is 'Water Quality Realtime Data';
--- Add column comments
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.device_id is 'Device ID';
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.sensor_id is 'Sensor Code';
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.sensor_value is 'Sensor Value';
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.sensor_time is 'Sensor Time';
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.dm_update_time is 'Data Update Time';
-comment on column coss_dm.dm_tmu_sensor_data_rt_minf.dm_load_time is 'Data Loading Time';
-
-
-
-
+ 
 
 
 
