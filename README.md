@@ -4,6 +4,10 @@ wsd_ws_test_02	CosS@wsd.ws02
 wsd_ws_test_03	CosS@wsd.ws03
 
 
+https://10.66.168.83/COSS/login
+
+
+
 
 t_eplatform_incident
 t_eplatform_estate
