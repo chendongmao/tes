@@ -1,0 +1,12 @@
+"code","origin_code","type","name_cn","name_tc","name_en","dim_load_time","dim_update_time"
+COND,conductivity,IOT_WQP,电导率,電導率,Conductivity,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+PH,ph,IOT_WQP,pH 值,pH 值,pH,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+CHLORINE,residual_cl,IOT_WQP,游离余氯,游離餘氯,FCL,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+UV254,uv254,IOT_WQP,紫外吸光度,紫外吸光度,UV254,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+SUVA,suva,IOT_WQP,比紫外吸光度,比紫外吸光度,SUVA,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+CHLORINE_2,residual_cl_2,IOT_WQP,游离余氯(备用),游離餘氯(備用),FCL(Secondary Probe),2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+TEMP,temp,IOT_WQP,水温,水溫,Temperature,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+TOCEQ,toceq,IOT_WQP,总有机碳当量,總有機碳當量,TOCeq,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+DOCEQ,doceq,IOT_WQP,溶解性有机碳当量,溶解性有機碳當量,DOCeq,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+TURBITIDY,turbidity,IOT_WQP,浊度,濁度,Turbidity,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
+WATER_COLOR,water_color,IOT_WQP,水色,水色,Color,2026-10-16 11:24:24.131,2026-10-16 11:24:24.131
