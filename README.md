@@ -1,3 +1,10 @@
+账号	密码
+wsd_ws_test_01	CosS@wsd.ws01
+wsd_ws_test_02	CosS@wsd.ws02
+wsd_ws_test_03	CosS@wsd.ws03
+
+
+
 t_eplatform_incident
 t_eplatform_estate
 t_eplatform_building
