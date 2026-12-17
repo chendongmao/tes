@@ -1,22 +1,6 @@
-
-
-账号	密码
-wsd_ws_test_01	CosS@wsd.ws01
-wsd_ws_test_02	CosS@wsd.ws02
-wsd_ws_test_03	CosS@wsd.ws03
-
-
-https://10.66.168.83/COSS/login
-
-
-
-
-t_eplatform_incident
-t_eplatform_estate
-t_eplatform_building
-t_eplatform_customer
-t_eplatform_case
-t_eplatform_deleted
+-- 更新字典表的数据长度：
+alter table coss_dim.dim_tmu_dict_info
+alter column origin_code type varchar(2000);
 
 
 Dear 黄经理，
