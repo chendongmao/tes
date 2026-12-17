@@ -1,25 +1,253 @@
-<img width="3718" height="2069" alt="image" src="https://github.com/user-attachments/assets/70e67fa2-fc59-486e-afde-e9dffa865fed" />
+-- pems.t_eplatform_incident definition
+
+-- Drop table
+
+-- DROP TABLE pems.t_eplatform_incident;
+
+CREATE TABLE pems.t_eplatform_incident (
+	id int8 NOT NULL, -- 主键
+	auto_id int8 NOT NULL, -- 事件編號
+	incident_title varchar(500) NULL DEFAULT NULL::character varying, -- 標題
+	status varchar(20) NULL DEFAULT NULL::character varying, -- 狀態 “Active”, “Inactive”
+	start_date date NULL, -- 開始日期
+	completion_date date NULL, -- 完結日期
+	remark varchar(1000) NULL DEFAULT NULL::character varying, -- 備注
+	updated_date timestamp NULL, -- 更新日期
+	created_date timestamp NULL, -- 創建日期
+	data_source varchar(20) NOT NULL, -- 来源业务库（HKI、K、NTE、NTW）
+	CONSTRAINT t_eplatform_incident_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_auto_id_datasource_incident UNIQUE (auto_id,data_source)
+)
+WITH (
+	orientation=row,
+	compression=no,
+	storage_type=USTORE,
+	segment=off
+);
+
+-- Column comments
+
+COMMENT ON COLUMN pems.t_eplatform_incident.id IS '主键';
+COMMENT ON COLUMN pems.t_eplatform_incident.auto_id IS '事件編號';
+COMMENT ON COLUMN pems.t_eplatform_incident.incident_title IS '標題';
+COMMENT ON COLUMN pems.t_eplatform_incident.status IS '狀態 “Active”, “Inactive”';
+COMMENT ON COLUMN pems.t_eplatform_incident.start_date IS '開始日期';
+COMMENT ON COLUMN pems.t_eplatform_incident.completion_date IS '完結日期';
+COMMENT ON COLUMN pems.t_eplatform_incident.remark IS '備注';
+COMMENT ON COLUMN pems.t_eplatform_incident.updated_date IS '更新日期';
+COMMENT ON COLUMN pems.t_eplatform_incident.created_date IS '創建日期';
+COMMENT ON COLUMN pems.t_eplatform_incident.data_source IS '来源业务库（HKI、K、NTE、NTW）';
+
+-- Permissions;
+
+
+-- pems.t_eplatform_estate definition
+
+-- Drop table
+
+-- DROP TABLE pems.t_eplatform_estate;
+
+CREATE TABLE pems.t_eplatform_estate (
+	id int8 NOT NULL, -- 主键
+	auto_id int8 NOT NULL, -- 地區/屋苑編號
+	incident_id int8 NULL, -- 事件編號
+	region varchar(50) NULL DEFAULT NULL::character varying, -- 地區
+	estate varchar(500) NULL DEFAULT NULL::character varying, -- 屋苑
+	remark varchar(1000) NULL DEFAULT NULL::character varying, -- 備注
+	updated_date timestamp NULL, -- 更新日期
+	created_date timestamp NULL, -- 創建日期
+	data_source varchar(20) NOT NULL, -- 来源业务库（HKI、K、NTE、NTW）
+	CONSTRAINT t_eplatform_estate_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_auto_id_datasource_estate UNIQUE (auto_id, data_source) WITH (storage_type=USTORE) BY GLOBAL INDEX
+)
+WITH (
+	orientation=row,
+	compression=no,
+	storage_type=USTORE,
+	segment=off
+);
+
+-- Column comments
+
+COMMENT ON COLUMN pems.t_eplatform_estate.id IS '主键';
+COMMENT ON COLUMN pems.t_eplatform_estate.auto_id IS '地區/屋苑編號';
+COMMENT ON COLUMN pems.t_eplatform_estate.incident_id IS '事件編號';
+COMMENT ON COLUMN pems.t_eplatform_estate.region IS '地區';
+COMMENT ON COLUMN pems.t_eplatform_estate.estate IS '屋苑';
+COMMENT ON COLUMN pems.t_eplatform_estate.remark IS '備注';
+COMMENT ON COLUMN pems.t_eplatform_estate.updated_date IS '更新日期';
+COMMENT ON COLUMN pems.t_eplatform_estate.created_date IS '創建日期';
+COMMENT ON COLUMN pems.t_eplatform_estate.data_source IS '来源业务库（HKI、K、NTE、NTW）';
+
+-- Permissions
+
+GRANT SELECT ON TABLE pems.t_eplatform_estate TO coss;
+GRANT ALL ON TABLE pems.t_eplatform_estate TO pems;
+
+
+-- pems.t_eplatform_building definition
+
+-- Drop table
+
+-- DROP TABLE pems.t_eplatform_building;
+
+CREATE TABLE pems.t_eplatform_building (
+	id int8 NOT NULL, -- 主键
+	auto_id int8 NOT NULL, -- 樓宇/單位 編號
+	region_estate_id int8 NULL, -- 地區/屋苑 編號
+	block varchar(250) NULL DEFAULT NULL::character varying, -- 座
+	building_name varchar(500) NULL DEFAULT NULL::character varying, -- 樓宇
+	floor varchar(50) NULL DEFAULT NULL::character varying, -- 層數
+	flat varchar(50) NULL DEFAULT NULL::character varying, -- 單位/室
+	vip varchar(50) NULL DEFAULT NULL::character varying, -- VIP
+	referral varchar(50) NULL DEFAULT NULL::character varying, -- 信息來源
+	remark varchar(1000) NULL DEFAULT NULL::character varying, -- 備注
+	updated_date timestamp NULL, -- 更新日期
+	created_date timestamp NULL, -- 創建日期
+	data_source varchar(20) NOT NULL, -- 来源业务库（HKI、K、NTE、NTW）
+	CONSTRAINT t_eplatform_building_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_auto_id_datasource_building UNIQUE (auto_id, data_source) WITH (storage_type=USTORE) BY GLOBAL INDEX
+)
+WITH (
+	orientation=row,
+	compression=no,
+	storage_type=USTORE,
+	segment=off
+);
+
+-- Column comments
+
+COMMENT ON COLUMN pems.t_eplatform_building.id IS '主键';
+COMMENT ON COLUMN pems.t_eplatform_building.auto_id IS '樓宇/單位 編號';
+COMMENT ON COLUMN pems.t_eplatform_building.region_estate_id IS '地區/屋苑 編號';
+COMMENT ON COLUMN pems.t_eplatform_building.block IS '座';
+COMMENT ON COLUMN pems.t_eplatform_building.building_name IS '樓宇';
+COMMENT ON COLUMN pems.t_eplatform_building.floor IS '層數';
+COMMENT ON COLUMN pems.t_eplatform_building.flat IS '單位/室';
+COMMENT ON COLUMN pems.t_eplatform_building.vip IS 'VIP';
+COMMENT ON COLUMN pems.t_eplatform_building.referral IS '信息來源';
+COMMENT ON COLUMN pems.t_eplatform_building.remark IS '備注';
+COMMENT ON COLUMN pems.t_eplatform_building.updated_date IS '更新日期';
+COMMENT ON COLUMN pems.t_eplatform_building.created_date IS '創建日期';
+COMMENT ON COLUMN pems.t_eplatform_building.data_source IS '来源业务库（HKI、K、NTE、NTW）';
+
+-- Permissions
+
+GRANT SELECT ON TABLE pems.t_eplatform_building TO coss;
+GRANT ALL ON TABLE pems.t_eplatform_building TO pems;
+
+
+-- pems.t_eplatform_customer definition
+
+-- Drop table
+
+-- DROP TABLE pems.t_eplatform_customer;
+
+CREATE TABLE pems.t_eplatform_customer (
+	id int8 NOT NULL, -- 主键
+	auto_id int8 NOT NULL, -- Case編號
+	building_unit_id int8 NULL, -- 樓宇/單位編號
+	contact_name varchar(250) NULL DEFAULT NULL::character varying, -- 聯絡名稱
+	contact_number varchar(250) NULL DEFAULT NULL::character varying, -- 聯絡號碼
+	remark varchar(1000) NULL DEFAULT NULL::character varying, -- 備注
+	updated_date timestamp NULL, -- 更新日期
+	created_date timestamp NULL, -- 創建日期
+	data_source varchar(20) NOT NULL, -- 来源业务库（HKI、K、NTE、NTW）
+	CONSTRAINT t_eplatform_customer_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_auto_id_datasource_cus UNIQUE (auto_id, data_source) WITH (storage_type=USTORE) BY GLOBAL INDEX
+)
+WITH (
+	orientation=row,
+	compression=no,
+	storage_type=USTORE,
+	segment=off
+);
+
+-- Column comments
+
+COMMENT ON COLUMN pems.t_eplatform_customer.id IS '主键';
+COMMENT ON COLUMN pems.t_eplatform_customer.auto_id IS 'Case編號';
+COMMENT ON COLUMN pems.t_eplatform_customer.building_unit_id IS '樓宇/單位編號';
+COMMENT ON COLUMN pems.t_eplatform_customer.contact_name IS '聯絡名稱';
+COMMENT ON COLUMN pems.t_eplatform_customer.contact_number IS '聯絡號碼';
+COMMENT ON COLUMN pems.t_eplatform_customer.remark IS '備注';
+COMMENT ON COLUMN pems.t_eplatform_customer.updated_date IS '更新日期';
+COMMENT ON COLUMN pems.t_eplatform_customer.created_date IS '創建日期';
+COMMENT ON COLUMN pems.t_eplatform_customer.data_source IS '来源业务库（HKI、K、NTE、NTW）';
+
+-- Permissions
+
+GRANT SELECT ON TABLE pems.t_eplatform_customer TO coss;
+GRANT ALL ON TABLE pems.t_eplatform_customer TO pems;
 
 
 
 
-<img width="3789" height="1917" alt="image" src="https://github.com/user-attachments/assets/d71d6b4d-97e1-44f2-b6e2-160ef3134e4b" />
+
+-- pems.t_eplatform_case definition
+
+-- Drop table
+
+-- DROP TABLE pems.t_eplatform_case;
+
+CREATE TABLE pems.t_eplatform_case (
+	id int8 NOT NULL, -- 主键
+	auto_id int8 NULL, -- Case編號
+	building_unit_id int8 NULL, -- 樓宇/單位編號
+	user_post varchar(50) NULL DEFAULT NULL::character varying, -- 職位
+	user_name varchar(200) NULL DEFAULT NULL::character varying, -- 用戶名稱
+	date_time timestamp NULL, -- 日期時間
+	status int4 NULL, -- 0=沒有匯報\n1=有待跟進\n2=部份完成\n3=第一次完成\n4=重覆個案(需要跟進)\n5=重覆個案(完成)
+	cs_other_status text NULL, -- ["其他", "情況1"]
+	meter_flushing int4 NULL, -- 1 =沖錶
+	data_source varchar(20) NULL DEFAULT NULL::character varying, -- 来源业务库（HKI、K、NTE、NTW）
+	appointment_time varchar(255) NULL DEFAULT NULL::character varying, -- 預約時間
+	responsible_unit varchar(255) NULL DEFAULT NULL::character varying, -- 負責單位/人員
+	responsible_contact varchar(255) NULL DEFAULT NULL::character varying, -- 負責單位/人員 聯絡
+	remark varchar(255) NULL DEFAULT NULL::character varying, -- 備注
+	equipment_details text NULL, -- 設備名稱及情況
+	updated_date timestamp NULL, -- 更新日期
+	created_date timestamp NULL, -- 创建日期
+	CONSTRAINT t_eplatform_case_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_auto_id_datasource_case UNIQUE (auto_id,data_source)
+)
+WITH (
+	orientation=row,
+	compression=no,
+	storage_type=USTORE,
+	segment=off
+);
+
+-- Column comments
+
+COMMENT ON COLUMN pems.t_eplatform_case.id IS '主键';
+COMMENT ON COLUMN pems.t_eplatform_case.auto_id IS 'Case編號';
+COMMENT ON COLUMN pems.t_eplatform_case.building_unit_id IS '樓宇/單位編號';
+COMMENT ON COLUMN pems.t_eplatform_case.user_post IS '職位';
+COMMENT ON COLUMN pems.t_eplatform_case.user_name IS '用戶名稱';
+COMMENT ON COLUMN pems.t_eplatform_case.date_time IS '日期時間';
+COMMENT ON COLUMN pems.t_eplatform_case.status IS '0=沒有匯報\n1=有待跟進\n2=部份完成\n3=第一次完成\n4=重覆個案(需要跟進)\n5=重覆個案(完成)';
+COMMENT ON COLUMN pems.t_eplatform_case.cs_other_status IS '["其他", "情況1"]';
+COMMENT ON COLUMN pems.t_eplatform_case.meter_flushing IS '1 =沖錶';
+COMMENT ON COLUMN pems.t_eplatform_case.data_source IS '来源业务库（HKI、K、NTE、NTW）';
+COMMENT ON COLUMN pems.t_eplatform_case.appointment_time IS '預約時間';
+COMMENT ON COLUMN pems.t_eplatform_case.responsible_unit IS '負責單位/人員';
+COMMENT ON COLUMN pems.t_eplatform_case.responsible_contact IS '負責單位/人員 聯絡';
+COMMENT ON COLUMN pems.t_eplatform_case.remark IS '備注';
+COMMENT ON COLUMN pems.t_eplatform_case.equipment_details IS '設備名稱及情況';
+COMMENT ON COLUMN pems.t_eplatform_case.updated_date IS '更新日期';
+COMMENT ON COLUMN pems.t_eplatform_case.created_date IS '创建日期';
+
+-- Permissions;
 
 
 
-<img width="3737" height="1926" alt="image" src="https://github.com/user-attachments/assets/11dc54a8-871e-4846-be7d-8d5f2e80c007" />
-
-
-<img width="3732" height="1915" alt="image" src="https://github.com/user-attachments/assets/87df81e6-350e-4aeb-a8c1-c221a959e43d" />
 
 
 
 
 
-<img width="3750" height="1919" alt="image" src="https://github.com/user-attachments/assets/6698f315-c494-4e1a-b3ed-b15a4231b417" />
 
-
-<img width="3733" height="1897" alt="image" src="https://github.com/user-attachments/assets/59a798ae-1310-4eb1-9627-b5a64e597119" />
 
 
 账号	密码
