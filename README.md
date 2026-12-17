@@ -1,3 +1,24 @@
+
+
+old
+SELECT count(*)  FROM "customer_meter"  where hsic_category is null 
+
+421837
+
+
+UserMeter
+
+USER_METER 
+
+
+new
+SELECT count(*) FROM "customer_meter" where hsic_category = 'WC_SI_000006'
+419604
+
+
+
+
+
 -- 更新字典表的数据长度：
 alter table coss_dim.dim_tmu_dict_info
 alter column origin_code type varchar(2000);
