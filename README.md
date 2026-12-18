@@ -1,5 +1,23 @@
 
 
+
+
+
+--①水厂tag 表添加字段和数据
+--添加remark 字段 varchar(220) 
+
+-- 执行更新数据sql语句
+select
+    tag_name,
+    tag_name_en,
+    concat(tag_name, ': ', tag_name_en) as new_remark
+from coss_dim.dim_wtw_tag_info;
+
+
+
+
+
+
 old
 SELECT count(*)  FROM "customer_meter"  where hsic_category is null 
 
