@@ -14,7 +14,8 @@ select
 from coss_dim.dim_wtw_tag_info;
 
 
-
+update coss_dim.dim_wtw_tag_info
+set remark = concat(tag_name, ': ', tag_name_en);
 
 
 
